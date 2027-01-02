@@ -277,9 +277,10 @@ table tr:nth-child(even) td{background:var(--g50)}
 .pa .pj{margin-top:5px;font-style:italic;color:var(--gray500)}
 .fg{margin-bottom:14px}
 .fg label{display:block;font-size:.8rem;font-weight:700;color:var(--gray700);margin-bottom:5px}
-..fg input, .fg select{width:100%;padding:10px 13px;border:2px solid var(--gray200);border-radius:var(--r1);font-family:var(--fb);font-size:.88rem;color:var(--gray800);transition:border-color .2s;background:white}
-.fg input:focus, .fg select:focus{outline:none;border-color:var(--g400);box-shadow:0 0 0 3px rgba(74,222,128,.15)}
+.fg input,.fg select{width:100%;padding:10px 13px;border:2px solid var(--gray200);border-radius:var(--r1);font-family:var(--fb);font-size:.88rem;color:var(--gray800);transition:border-color .2s;background:white}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--g400);box-shadow:0 0 0 3px rgba(74,222,128,.15)}
 .fg select{cursor:pointer}
+.fg select:disabled{background:var(--gray100);color:var(--gray500);cursor:not-allowed}
 .sfc{background:linear-gradient(135deg,var(--g50),var(--cream));border:1px solid var(--g200);border-radius:var(--r3);padding:22px;margin-bottom:22px}
 .sfc h3{font-family:var(--fd);font-size:.97rem;color:var(--g800);margin-bottom:13px;display:flex;align-items:center;gap:8px}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
@@ -484,7 +485,7 @@ table tr:nth-child(even) td{background:var(--g50)}
       <div class="sl">
         <div class="si"><div class="sn">1</div><div class="st"><strong>Menu Sidebar</strong> – Gunakan menu kiri untuk berpindah antar halaman: Beranda, Materi, Latihan Soal, Bank Soal (TXT), dan Kesimpulan.</div></div>
         <div class="si"><div class="sn">2</div><div class="st"><strong>Baca Materi</strong> – Mulai dari Bab 1 secara berurutan. Setiap bab berisi penjelasan, tabel, dan contoh.</div></div>
-        <div class="si"><div class="sn">3</div><div class="st"><strong>Isi Identitas & PIN</strong> – Sebelum mengerjakan latihan bab, isi nama lengkap, kelas, dan PIN guru.</div></div>
+        <div class="si"><div class="sn">3</div><div class="st"><strong>Isi Identitas & PIN</strong> – Sebelum mengerjakan latihan bab, pilih kelas, pilih nama lengkap, dan masukkan PIN guru.</div></div>
         <div class="si"><div class="sn">4</div><div class="st"><strong>Kerjakan Latihan</strong> – Setiap bab memiliki <strong>25 soal Pilihan Ganda acak (opsi A–E)</strong> dan <strong>10 soal Esay</strong>.</div></div>
         <div class="si"><div class="sn">5</div><div class="st"><strong>Sistem Anti-Curang</strong> – Aktif hanya saat sedang mengerjakan soal. Jangan berpindah aplikasi/tab HP. Setiap <strong>2 kali kecurangan</strong>, soal otomatis direset ke <strong>nomor 1</strong>.</div></div>
         <div class="si"><div class="sn">6</div><div class="st"><strong>Kirim Nilai & Pembahasan</strong> – Setelah selesai PG, lihat pembahasan lengkap dan klik <em>📤 Kirim Nilai</em> ke spreadsheet guru.</div></div>
@@ -780,7 +781,7 @@ table tr:nth-child(even) td{background:var(--g50)}
 <div class="qc">
   <!-- FORM IDENTITAS -->
   <div id="qform">
-    <div class="sh"><div class="ln"></div><div><h2 id="qform-title">Latihan Soal</h2><p>Isi identitas Anda sebelum memulai</p></div></div>
+    <div class="sh"><div class="ln"></div><div><h2 id="qform-title">Latihan Soal</h2><p>Pilih kelas dan nama Anda sebelum memulai</p></div></div>
     <div class="tb">
       <strong>🛡️ Aturan Anti-Curang:</strong> Setelah menekan <em>Mulai Latihan Soal</em>, dilarang berpindah layar, tab, atau aplikasi lain di HP. Setiap terjadi <strong>2 kali kecurangan</strong>, soal akan langsung <strong>direset ke nomor 1</strong>. Konten soal juga dilengkapi proteksi anti-salin dan instruksi penolakan bagi aplikasi AI.
     </div>
@@ -874,7 +875,6 @@ table tr:nth-child(even) td{background:var(--g50)}
       </div>
       <div class="racts">
         <button class="btn btn-s" onclick="kirimNilai()" id="btn-kirim">📤 Kirim Nilai ke Spreadsheet Guru</button>
-        <a href="https://docs.google.com/spreadsheets/d/1x__pgxAJ63jT0NxS-zR29GWYpSq8wWLbOCouK8a0MlA/edit?gid=1728450808#gid=1728450808" target="_blank" rel="noopener noreferrer" class="btn btn-o">📊 Buka Google Sheet Nilai ↗</a>
         <button class="btn btn-p" onclick="showPembahasan()">📖 Lihat Pembahasan PG & Esay</button>
         <button class="btn btn-o" onclick="retryQuiz()">🔄 Coba Lagi (Soal Diacak Ulang)</button>
       </div>
@@ -888,7 +888,6 @@ table tr:nth-child(even) td{background:var(--g50)}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
       <button class="btn btn-o" onclick="backToResult()">← Kembali ke Hasil</button>
       <button class="btn btn-s" onclick="kirimNilai()" id="btn-kirim2">📤 Kirim Nilai</button>
-      <a href="https://docs.google.com/spreadsheets/d/1x__pgxAJ63jT0NxS-zR29GWYpSq8wWLbOCouK8a0MlA/edit?gid=1728450808#gid=1728450808" target="_blank" rel="noopener noreferrer" class="btn btn-o">📊 Buka Google Sheet ↗</a>
       <button class="btn btn-o" onclick="retryQuiz()">🔄 Coba Lagi</button>
     </div>
   </div>
@@ -900,6 +899,61 @@ table tr:nth-child(even) td{background:var(--g50)}
 <script>
 const GAS_URL='https://script.google.com/macros/s/AKfycbzRe0L18YkAbSZFTLMfy4F5yIE3qvNtjU4aObRJ9A5EOw8GnWak59j7FJBDW34kGsNm/exec';
 const GOOGLE_SHEET_URL='https://docs.google.com/spreadsheets/d/1x__pgxAJ63jT0NxS-zR29GWYpSq8wWLbOCouK8a0MlA/edit?gid=1728450808#gid=1728450808';
+
+// ===== DAFTAR NAMA SISWA (TERSEDIA LANGSUNG + SINKRON OTOMATIS DARI GOOGLE SHEET) =====
+let DATA_SISWA = {
+  "XI DPIB A": [ ],
+  "XI DPIB B": [ ]
+};
+
+function updateDropdownNama(){
+  const kelas = document.getElementById('inKelas').value;
+  const selNama = document.getElementById('inNama');
+  if(!selNama) return;
+  selNama.innerHTML = '';
+
+  if(!kelas || !DATA_SISWA[kelas] || DATA_SISWA[kelas].length === 0){
+    selNama.disabled = true;
+    selNama.innerHTML = '<option value="">-- Pilih Kelas Terlebih Dahulu --</option>';
+    return;
+  }
+
+  selNama.disabled = false;
+  selNama.innerHTML = '<option value="">-- Pilih Nama Lengkap --</option>';
+  DATA_SISWA[kelas].forEach(nama => {
+    const opt = document.createElement('option');
+    opt.value = nama;
+    opt.textContent = nama;
+    selNama.appendChild(opt);
+  });
+}
+
+async function muatDataSiswaDariSheet(){
+  try{
+    const res = await fetch(GAS_URL + '?t=' + Date.now());
+    const json = await res.json();
+    if(json && typeof json === 'object' && Object.keys(json).length > 0){
+      DATA_SISWA = json;
+      const selKelas = document.getElementById('inKelas');
+      if(selKelas){
+        const prev = selKelas.value;
+        selKelas.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+        Object.keys(DATA_SISWA).sort().forEach(k => {
+          const opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = k;
+          selKelas.appendChild(opt);
+        });
+        if(prev && DATA_SISWA[prev]){
+          selKelas.value = prev;
+          updateDropdownNama();
+        }
+      }
+    }
+  }catch(e){
+    // Tetap gunakan data bawaan jika doGet belum dipasang atau offline
+  }
+}
 
 // ===== KONFIGURASI PIN (TERSIMPAN DI LOCALSTORAGE) =====
 const DEFAULT_PIN_CONFIG={
@@ -1281,8 +1335,8 @@ function startQuiz(){
   const pin=document.getElementById('inPin').value.trim();
   const pinBenar=PIN_CONFIG[cBab];
 
-  if(!nm){showToast('⚠️ Mohon isi nama lengkap!');return;}
-  if(!kl){showToast('⚠️ Mohon isi kelas!');return;}
+  if(!kl){showToast('⚠️ Mohon pilih kelas terlebih dahulu!');return;}
+  if(!nm){showToast('⚠️ Mohon pilih nama lengkap!');return;}
   if(!pinBenar || pin!==pinBenar){showToast('⚠️ PIN untuk latihan bab ini salah!');return;}
 
   sName=nm;sClass=kl;
@@ -1809,6 +1863,7 @@ document.addEventListener('keydown',e=>{
 
 // ===== LOADING & MOBILE MENU & ANTI-BACK =====
 window.addEventListener('load',()=>{
+  muatDataSiswaDariSheet();
   setTimeout(()=>{
     const lo=document.getElementById('lo');
     if(lo){
