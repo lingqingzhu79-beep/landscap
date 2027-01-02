@@ -277,8 +277,9 @@ table tr:nth-child(even) td{background:var(--g50)}
 .pa .pj{margin-top:5px;font-style:italic;color:var(--gray500)}
 .fg{margin-bottom:14px}
 .fg label{display:block;font-size:.8rem;font-weight:700;color:var(--gray700);margin-bottom:5px}
-.fg input{width:100%;padding:10px 13px;border:2px solid var(--gray200);border-radius:var(--r1);font-family:var(--fb);font-size:.88rem;color:var(--gray800);transition:border-color .2s;background:white}
-.fg input:focus{outline:none;border-color:var(--g400);box-shadow:0 0 0 3px rgba(74,222,128,.15)}
+..fg input, .fg select{width:100%;padding:10px 13px;border:2px solid var(--gray200);border-radius:var(--r1);font-family:var(--fb);font-size:.88rem;color:var(--gray800);transition:border-color .2s;background:white}
+.fg input:focus, .fg select:focus{outline:none;border-color:var(--g400);box-shadow:0 0 0 3px rgba(74,222,128,.15)}
+.fg select{cursor:pointer}
 .sfc{background:linear-gradient(135deg,var(--g50),var(--cream));border:1px solid var(--g200);border-radius:var(--r3);padding:22px;margin-bottom:22px}
 .sfc h3{font-family:var(--fd);font-size:.97rem;color:var(--g800);margin-bottom:13px;display:flex;align-items:center;gap:8px}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
@@ -785,8 +786,20 @@ table tr:nth-child(even) td{background:var(--g50)}
     </div>
     <div class="sfc">
       <h3>👤 Identitas Siswa</h3>
-      <div class="fg"><label>Nama Lengkap</label><input type="text" id="inNama" placeholder="Masukkan nama lengkap..." autocomplete="off"></div>
-      <div class="fg"><label>Kelas</label><input type="text" id="inKelas" placeholder="Contoh: XI DPIB A" autocomplete="off"></div>
+      <div class="fg">
+        <label>Kelas</label>
+        <select id="inKelas" onchange="updateDropdownNama()">
+          <option value="">-- Pilih Kelas --</option>
+          <option value="XI DPIB A">XI DPIB A</option>
+          <option value="XI DPIB B">XI DPIB B</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Nama Lengkap</label>
+        <select id="inNama" disabled>
+          <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
+        </select>
+      </div>
       <div class="fg"><label>PIN Guru</label><input type="password" id="inPin" placeholder="Masukkan PIN dari guru..." autocomplete="off" onkeydown="if(event.key==='Enter')startQuiz()"></div>
     </div>
     <button class="btn btn-p" onclick="startQuiz()" style="width:100%;justify-content:center;font-size:.97rem;padding:13px;">🚀 Mulai Latihan Soal</button>
